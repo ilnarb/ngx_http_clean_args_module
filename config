@@ -1,0 +1,13 @@
+ngx_addon_name=ngx_http_clean_args_module
+CLEAN_ARGS_SRCS="$ngx_addon_dir/ngx_http_clean_args_module.c"
+
+if [ -n "$ngx_module_link" ]; then
+    ngx_module_type=HTTP
+    ngx_module_name="$ngx_addon_name"
+    ngx_module_srcs="$CLEAN_ARGS_SRCS"
+
+    . auto/module
+else
+    HTTP_MODULES="$HTTP_MODULES $ngx_addon_name"
+    NGX_ADDON_SRCS="$NGX_ADDON_SRCS $CLEAN_ARGS_SRCS"
+fi
