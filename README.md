@@ -50,7 +50,7 @@ clean_args_filter -password -token;
 clean_args_filter +foobar -foo*;
 
 # Clean out analytic's parameters
-clean_args_filter -utm_ -_openstat -?clid -??clid;
+clean_args_filter -utm_* -_openstat -?clid -??clid;
 ```
 
 ### Example
