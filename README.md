@@ -43,11 +43,14 @@ Example:
 # Allow only id and user, deny everything else
 clean_args_filter +id +user -*;
 
-# Or: deny password and token, allow everything else
-clean_args_filter -password -token +*;
+# Or: deny password and token, allow everything else. Assume implicit +* at the end
+clean_args_filter -password -token;
 
 # Complex case: deny all foo* except foobar
-clean_args_filter +foobar -foo* +*;
+clean_args_filter +foobar -foo*;
+
+# Clean out analytic's parameters
+clean_args_filter -utm_ -_openstat -?clid -??clid;
 ```
 
 ### Example
