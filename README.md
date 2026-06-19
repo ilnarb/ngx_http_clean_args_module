@@ -127,8 +127,10 @@ http {
 
 [Download Nginx](http://nginx.org/en/download.html) source and uncompress it. Then run ./configure with --add-module as usual:
 
+```
 $ ./configure \
     ...
     --add-module=../ngx_http_clean_args_module \
     ...
 $ make
+```
